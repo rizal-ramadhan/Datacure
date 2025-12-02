@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datacure - Cloud Storage Terjangkau untuk Mahasiswa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0EA5E9;
+            --primary-dark: #0284C7;
+            --primary-light: #38BDF8;
+            --secondary: #8B5CF6;
+            --accent: #10B981;
+            --dark: #0F172A;
+            --dark-light: #1E293B;
+            --gray: #64748B;
+            --gray-light: #CBD5E1;
+            --bg: #F8FAFC;
+            --white: #FFFFFF;
+            --text: #334155;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--gray-light);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.75rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 6rem 2rem 4rem;
+            background: linear-gradient(135deg, #0EA5E9 0%, #8B5CF6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M54.627 0l.83.828-1.415 1.415L51.8 0h2.827zM5.373 0l-.83.828L5.96 2.243 8.2 0H5.374zM48.97 0l3.657 3.657-1.414 1.414L46.143 0h2.828zM11.03 0L7.372 3.657 8.787 5.07 13.857 0H11.03zm32.284 0L49.8 6.485 48.384 7.9l-7.9-7.9h2.83zM16.686 0L10.2 6.485 11.616 7.9l7.9-7.9h-2.83zM22.344 0L13.858 8.485 15.272 9.9l9.9-9.9h-2.83zM27 0l-9.9 9.9 1.415 1.414L28.414 1.414 27 0zm-2.344 0l-9.9 9.9 1.415 1.414L25.07 2.414 24.656 0h.002zm-4.656 0l-9.9 9.9 1.415 1.414L20.414 2.414 19 0h1.002z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .hero-decoration {
+            position: absolute;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .hero-decoration.cloud1 {
+            top: 10%;
+            left: 5%;
+            font-size: 4rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-decoration.cloud2 {
+            top: 20%;
+            right: 10%;
+            font-size: 3rem;
+            animation: float 8s ease-in-out infinite 1s;
+        }
+
+        .hero-decoration.cloud3 {
+            bottom: 15%;
+            left: 15%;
+            font-size: 3.5rem;
+            animation: float 7s ease-in-out infinite 2s;
+        }
+
+        .hero-decoration.file1 {
+            top: 30%;
+            right: 5%;
+            font-size: 2.5rem;
+            animation: float 5s ease-in-out infinite 0.5s;
+        }
+
+        .hero-decoration.file2 {
+            bottom: 25%;
+            right: 20%;
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite 1.5s;
+        }
+
+        .hero-decoration.lock {
+            top: 50%;
+            left: 8%;
+            font-size: 2rem;
+            animation: float 7s ease-in-out infinite 2.5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .btn-hero {
+            padding: 1rem 2.5rem;
+            font-size: 1.125rem;
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.25rem;
+            color: var(--gray);
+        }
+
+        .pricing-table {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 200px repeat(3, 1fr);
+            gap: 2rem;
+            min-width: 800px;
+        }
+
+        .pricing-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .pricing-header.empty {
+            opacity: 0;
+        }
+
+        .provider-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .provider-icon.gdrive {
+            background: linear-gradient(135deg, #4285F4, #34A853);
+        }
+
+        .provider-icon.onedrive {
+            background: linear-gradient(135deg, #0078D4, #00A4EF);
+        }
+
+        .provider-icon.datacure {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .provider-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .pricing-row {
+            display: contents;
+        }
+
+        .pricing-label {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: 600;
+            color: var(--dark);
+            background: var(--bg);
+            border-radius: 12px;
+        }
+
+        .pricing-label small {
+            display: block;
+            margin-top: 0.25rem;
+            font-weight: 500;
+        }
+
+        .pricing-cell {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .pricing-cell.highlight {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(139, 92, 246, 0.1));
+            border: 2px solid var(--primary);
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .price.free {
+            color: var(--accent);
+        }
+
+        .price.best {
+            color: var(--primary);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 5rem 2rem;
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+        }
+
+        .features-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .features-section h2 {
+            color: white;
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .features-section .section-subtitle {
+            text-align: center;
+            color: var(--gray-light);
+            font-size: 1.25rem;
+            margin-bottom: 4rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--dark-light);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(14, 165, 233, 0.2);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--gray-light);
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBg 20s linear infinite;
+        }
+
+        @keyframes moveBg {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .student-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+
+        .footer-section p {
+            color: var(--gray-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--dark-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--gray);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--dark-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">💾</div>
+                Datacure
+            </div>
+            <ul class="nav-links">
+                <li><a href="#features">Fitur</a></li>
+                <li><a href="#pricing">Harga</a></li>
+                <li><a href="#security">Keamanan</a></li>
+                <li><a href="#help">Bantuan</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="#" class="btn btn-outline">Masuk</a>
+                <a href="#" class="btn btn-primary">Daftar Gratis</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-decoration cloud1">☁️</div>
+        <div class="hero-decoration cloud2">☁️</div>
+        <div class="hero-decoration cloud3">☁️</div>
+        <div class="hero-decoration file1">📁</div>
+        <div class="hero-decoration file2">📄</div>
+        <div class="hero-decoration lock">🔒</div>
+        
+        <div class="hero-content">
+            <h1>Lebih Murah dari Kopi,<br>Lebih Berharga dari Skripsi</h1>
+            <p class="hero-subtitle">Cloud storage terjangkau dengan diskon khusus mahasiswa</p>
+            <p class="hero-description">
+                Datacure adalah solusi penyimpanan cloud yang aman, cepat, dan terjangkau. 
+                Dapatkan 5GB gratis saat mendaftar dan nikmati harga lebih murah dari kompetitor.
+            </p>
+            <div class="hero-cta">
+                <a href="#" class="btn btn-hero">Mulai Gratis 5GB</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Comparison -->
+    <section class="pricing-section" id="pricing">
+        <div class="section-header">
+            <h2>Harga Yang Tidak Akan Membuat Kantong Mahasiswa Jebol</h2>
+            <p>Bandingkan sendiri harga kami dengan penyedia cloud storage lainnya</p>
+        </div>
+
+        <div class="pricing-table">
+            <div class="pricing-grid">
+                <!-- Header Row -->
+                <div class="pricing-header empty"></div>
+                <div class="pricing-header">
+                    <div class="provider-icon gdrive">📁</div>
+                    <div class="provider-name">Google Drive</div>
+                </div>
+                <div class="pricing-header">
+                    <div class="provider-icon onedrive">☁️</div>
+                    <div class="provider-name">OneDrive</div>
+                </div>
+                <div class="pricing-header">
+                    <div class="provider-icon datacure">💾</div>
+                    <div class="provider-name">Datacure</div>
+                </div>
+
+                <!-- Free Tier -->
+                <div class="pricing-row">
+                    <div class="pricing-label">Paket Gratis</div>
+                    <div class="pricing-cell"><span class="price small">15GB<br/><small style="color: var(--gray); font-size: 0.8rem;">(Campur Gmail/Foto)</small></span></div>
+                    <div class="pricing-cell"><span class="price">5GB</span></div>
+                    <div class="pricing-cell highlight"><span class="price free">5GB<br/><small style="color: var(--accent); font-size: 0.8rem; font-weight: 500;">(Murni untuk File)</small></span></div>
+                </div>
+
+                <!-- Paket AMAN -->
+                <div class="pricing-row">
+                    <div class="pricing-label">Paket AMAN</div>
+                    <div class="pricing-cell"><span class="price">Rp 14.500<br/><small style="color: var(--gray); font-size: 0.8rem;">dapat 30GB</small></span></div>
+                    <div class="pricing-cell"><span class="price italic" style="font-size: 1rem; color: var(--gray);">Tidak ada paket setara</span></div>
+                    <div class="pricing-cell highlight"><span class="price best">Rp 15.000<br/><small style="color: var(--primary); font-size: 0.8rem; font-weight: 600;">dapat 50GB</small></span></div>
+                </div>
+
+                <!-- Paket NYAMAN -->
+                <div class="pricing-row">
+                    <div class="pricing-label">Paket NYAMAN</div>
+                    <div class="pricing-cell"><span class="price">Rp 32.000<br/><small style="color: var(--gray); font-size: 0.8rem;">dapat 100GB</small></span></div>
+                    <div class="pricing-cell"><span class="price">Rp 32.000<br/><small style="color: var(--gray); font-size: 0.8rem;">dapat 100GB</small></span></div>
+                    <div class="pricing-cell highlight"><span class="price best">Rp 29.000<br/><small style="color: var(--primary); font-size: 0.8rem; font-weight: 600;">dapat 150GB</small></span></div>
+                </div>
+
+                <!-- Paket IDAMAN -->
+                <div class="pricing-row">
+                    <div class="pricing-label">Paket IDAMAN</div>
+                    <div class="pricing-cell"><span class="price">Rp 48.000<br/><small style="color: var(--gray); font-size: 0.8rem;">dapat 200GB</small></span></div>
+                    <div class="pricing-cell"><span class="price italic" style="font-size: 0.95rem; color: var(--gray);">Harus beli paket<br/>Office 365</span></div>
+                    <div class="pricing-cell highlight"><span class="price best">Rp 49.000<br/><small style="color: var(--primary); font-size: 0.8rem; font-weight: 600;">dapat 500GB</small></span></div>
+                </div>
+
+                <!-- Metode Bayar -->
+                <div class="pricing-row">
+                    <div class="pricing-label">
+                        <strong>Metode Bayar</strong>
+                    </div>
+                    <div class="pricing-cell"><span class="price small" style="font-size: 0.95rem;">Kartu Kredit/Debit</span></div>
+                    <div class="pricing-cell"><span class="price small" style="font-size: 0.95rem;">Kartu Kredit</span></div>
+                    <div class="pricing-cell highlight"><span class="price small" style="font-size: 0.95rem; font-weight: 600;">QRIS, Gopay,<br/>Transfer Bank</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="features-content">
+            <h2>Kenapa Memilih Datacure?</h2>
+            <p class="section-subtitle">Fitur-fitur unggulan yang membuat Datacure berbeda</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Recovery 30 Hari</h3>
+                    <p>File yang tidak sengaja terhapus masuk ke folder trash dan bisa di-recovery hingga 30 hari. Jangan khawatir kehilangan file penting!</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⏰</div>
+                    <h3>Grace Period 30 Hari</h3>
+                    <p>Berhenti berlangganan? Storage langsung turun ke 5GB tapi file tetap aman. Kamu masih bisa download file selama 30 hari (read-only mode) sebelum memutuskan lanjut langganan atau pindahkan file.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Diskon Mahasiswa 20%</h3>
+                    <p>Khusus mahasiswa dan civitas akademik, dapatkan diskon hingga 20% untuk semua paket berbayar. Verifikasi mudah dengan email .edu atau kartu mahasiswa!</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Enkripsi & Keamanan Data</h3>
+                    <p>Data Kamu dienkripsi dengan teknologi end-to-end encryption. Kami serius soal privacy dan keamanan data Kamu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <div class="student-badge">🎓 Mahasiswa? Dapatkan Diskon 20%!</div>
+            <h2>Siap Mengamankan File Kamu?</h2>
+            <p>Mulai dengan 5GB gratis tanpa kartu kredit. Upgrade kapan saja sesuai kebutuhan Kamu.</p>
+            <a href="#" class="btn btn-hero">Daftar Sekarang - Gratis!</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="logo" style="color: white; margin-bottom: 1rem;">
+                    <div class="logo-icon">💾</div>
+                    Datacure
+                </div>
+                <p>Cloud storage terjangkau yang dirancang khusus untuk mahasiswa dan profesional muda. Aman, cepat, dan hemat.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Produk</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Fitur</a></li>
+                    <li><a href="#">Harga</a></li>
+                    <li><a href="#">Keamanan</a></li>
+                    <li><a href="#">Diskon Mahasiswa</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Sumber Daya</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Panduan</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Dukungan</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Perusahaan</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Karir</a></li>
+                    <li><a href="#">Kontak</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Datacure. Semua hak dilindungi.</p>
+            <div class="social-links">
+                <a href="#">📘</a>
+                <a href="#">🐦</a>
+                <a href="#">📷</a>
+                <a href="#">💼</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

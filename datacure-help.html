@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Bantuan - Datacure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0EA5E9;
+            --primary-dark: #0284C7;
+            --primary-light: #38BDF8;
+            --secondary: #8B5CF6;
+            --accent: #10B981;
+            --dark: #0F172A;
+            --dark-light: #1E293B;
+            --gray: #64748B;
+            --gray-light: #CBD5E1;
+            --bg: #F8FAFC;
+            --white: #FFFFFF;
+            --text: #334155;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--gray-light);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.75rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 5rem 2rem 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Search Box */
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1.25rem 1.5rem 1.25rem 3.5rem;
+            border-radius: 16px;
+            border: none;
+            font-size: 1.125rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--gray);
+        }
+
+        /* Quick Links */
+        .quick-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .quick-link {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .quick-link:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.25rem;
+            color: var(--gray);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(14, 165, 233, 0.15);
+        }
+
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-card h3 {
+            color: var(--dark);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .category-links {
+            list-style: none;
+        }
+
+        .category-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .category-links a {
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .category-links a:hover {
+            gap: 0.75rem;
+            color: var(--primary-dark);
+        }
+
+        .category-links a::before {
+            content: '→';
+            font-weight: 700;
+        }
+
+        .view-all {
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .view-all:hover {
+            color: var(--primary-dark);
+            padding-left: 0.5rem;
+        }
+
+        /* Popular Articles */
+        .popular-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.05), rgba(139, 92, 246, 0.05));
+        }
+
+        .popular-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .articles-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .article-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .article-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 30px rgba(14, 165, 233, 0.1);
+        }
+
+        .article-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .article-arrow {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Support Options */
+        .support-section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .support-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .support-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(14, 165, 233, 0.15);
+        }
+
+        .support-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .support-card h3 {
+            color: var(--dark);
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .support-card p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .btn-support {
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 2rem;
+            background: var(--dark);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            color: var(--gray-light);
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .contact-method {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-method-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--dark-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            transition: all 0.3s;
+        }
+
+        .contact-method:hover .contact-method-icon {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .contact-method span {
+            color: var(--gray-light);
+            font-size: 0.875rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+
+        .footer-section p {
+            color: var(--gray-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--dark-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--gray);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--dark-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .categories-grid,
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-methods {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <div class="logo-icon">💾</div>
+                Datacure
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#features">Fitur</a></li>
+                <li><a href="datacure-pricing.html">Harga</a></li>
+                <li><a href="datacure-security.html">Keamanan</a></li>
+                <li><a href="datacure-help.html" class="active">Bantuan</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="dashboard.html" class="btn btn-outline">Masuk</a>
+                <a href="#" class="btn btn-primary">Daftar Gratis</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Search -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Bagaimana kami bisa membantu?</h1>
+            <p class="hero-subtitle">Cari jawaban atau jelajahi artikel bantuan di bawah</p>
+
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Cari pertanyaan atau masalah...">
+            </div>
+
+            <div class="quick-links">
+                <a href="#" class="quick-link">Upload file</a>
+                <a href="#" class="quick-link">Share folder</a>
+                <a href="#" class="quick-link">Recovery file</a>
+                <a href="#" class="quick-link">Diskon mahasiswa</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Browse Categories -->
+    <section class="categories-section">
+        <div class="section-header">
+            <h2>Jelajahi Kategori</h2>
+            <p>Temukan bantuan berdasarkan topik yang Kamu butuhkan</p>
+        </div>
+
+        <div class="categories-grid">
+            <!-- Files & Folders -->
+            <div class="category-card">
+                <div class="category-icon">📁</div>
+                <h3>Files & Folders</h3>
+                <p>Pelajari cara mengelola file dan folder Kamu</p>
+                <ul class="category-links">
+                    <li><a href="#">Cara upload file</a></li>
+                    <li><a href="#">Membuat folder baru</a></li>
+                    <li><a href="#">Share file & folder</a></li>
+                    <li><a href="#">Download file</a></li>
+                </ul>
+                <a href="#" class="view-all">Lihat semua artikel →</a>
+            </div>
+
+            <!-- Account & Billing -->
+            <div class="category-card">
+                <div class="category-icon">💳</div>
+                <h3>Akun & Billing</h3>
+                <p>Kelola akun dan pembayaran Kamu</p>
+                <ul class="category-links">
+                    <li><a href="#">Buat akun Datacure</a></li>
+                    <li><a href="#">Upgrade paket</a></li>
+                    <li><a href="#">Metode pembayaran</a></li>
+                    <li><a href="#">Batalkan langganan</a></li>
+                </ul>
+                <a href="#" class="view-all">Lihat semua artikel →</a>
+            </div>
+
+            <!-- Security -->
+            <div class="category-card">
+                <div class="category-icon">🔒</div>
+                <h3>Keamanan</h3>
+                <p>Jaga keamanan akun dan data Kamu</p>
+                <ul class="category-links">
+                    <li><a href="#">Aktifkan 2FA</a></li>
+                    <li><a href="#">Ganti password</a></li>
+                    <li><a href="#">Enkripsi file</a></li>
+                    <li><a href="#">Privacy settings</a></li>
+                </ul>
+                <a href="#" class="view-all">Lihat semua artikel →</a>
+            </div>
+
+            <!-- Team & Collaboration -->
+            <div class="category-card">
+                <div class="category-icon">👥</div>
+                <h3>Team & Kolaborasi</h3>
+                <p>Bekerja bersama tim dengan mudah</p>
+                <ul class="category-links">
+                    <li><a href="#">Invite anggota team</a></li>
+                    <li><a href="#">Kelola permission</a></li>
+                    <li><a href="#">Shared folder</a></li>
+                    <li><a href="#">Activity log</a></li>
+                </ul>
+                <a href="#" class="view-all">Lihat semua artikel →</a>
+            </div>
+
+            <!-- Mobile & Desktop -->
+            <div class="category-card">
+                <div class="category-icon">📱</div>
+                <h3>Mobile & Desktop</h3>
+                <p>Akses Datacure dari berbagai perangkat</p>
+                <ul class="category-links">
+                    <li><a href="#">Download aplikasi</a></li>
+                    <li><a href="#">Sinkronisasi file</a></li>
+                    <li><a href="#">Offline access</a></li>
+                    <li><a href="#">Troubleshooting</a></li>
+                </ul>
+                <a href="#" class="view-all">Lihat semua artikel →</a>
+            </div>
+
+            <!-- Student Discount -->
+            <div class="category-card">
+                <div class="category-icon">🎓</div>
+                <h3>Diskon Mahasiswa</h3>
+                <p>Dapatkan diskon 20% untuk mahasiswa</p>
+                <ul class="category-links">
+                    <li><a href="#">Cara verifikasi mahasiswa</a></li>
+                    <li><a href="#">Dokumen yang dibutuhkan</a></li>
+                    <li><a href="#">Perpanjang verifikasi</a></li>
+                    <li><a href="#">FAQ diskon mahasiswa</a></li>
+                </ul>
+                <a href="#" class="view-all">Lihat semua artikel →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Articles -->
+    <section class="popular-section">
+        <div class="popular-content">
+            <div class="section-header">
+                <h2>Artikel Populer</h2>
+                <p>Pertanyaan yang paling sering dicari</p>
+            </div>
+
+            <div class="articles-list">
+                <a href="#" class="article-item">
+                    <span class="article-title">Bagaimana cara upload file ke Datacure?</span>
+                    <span class="article-arrow">→</span>
+                </a>
+                <a href="#" class="article-item">
+                    <span class="article-title">Cara mendapatkan diskon mahasiswa 20%</span>
+                    <span class="article-arrow">→</span>
+                </a>
+                <a href="#" class="article-item">
+                    <span class="article-title">File saya terhapus, bagaimana cara recovery?</span>
+                    <span class="article-arrow">→</span>
+                </a>
+                <a href="#" class="article-item">
+                    <span class="article-title">Cara share folder dengan tim</span>
+                    <span class="article-arrow">→</span>
+                </a>
+                <a href="#" class="article-item">
+                    <span class="article-title">Apa yang terjadi jika saya berhenti berlangganan?</span>
+                    <span class="article-arrow">→</span>
+                </a>
+                <a href="#" class="article-item">
+                    <span class="article-title">Cara mengaktifkan Two-Factor Authentication (2FA)</span>
+                    <span class="article-arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Options -->
+    <section class="support-section">
+        <div class="section-header">
+            <h2>Cara Lain Mendapatkan Bantuan</h2>
+            <p>Pilih metode yang paling sesuai dengan kebutuhan Kamu</p>
+        </div>
+
+        <div class="support-grid">
+            <!-- Community -->
+            <div class="support-card">
+                <div class="support-icon">💬</div>
+                <h3>Komunitas</h3>
+                <p>Bergabung dengan komunitas pengguna Datacure. Tanyakan dan berbagi tips dengan sesama pengguna.</p>
+                <a href="#" class="btn btn-primary btn-support">Kunjungi Forum</a>
+            </div>
+
+            <!-- Email Support -->
+            <div class="support-card">
+                <div class="support-icon">📧</div>
+                <h3>Email Support</h3>
+                <p>Kirim email ke tim support kami. Kami akan membalas dalam 24 jam (hari kerja).</p>
+                <a href="/cdn-cgi/l/email-protection#e1929491918e9395a18580958082949384cf8885" class="btn btn-primary btn-support">Kirim Email</a>
+            </div>
+
+            <!-- Live Chat -->
+            <div class="support-card">
+                <div class="support-icon">💬</div>
+                <h3>Live Chat</h3>
+                <p>Chat langsung dengan tim support kami. Tersedia Senin-Jumat, 09:00 - 18:00 WIB.</p>
+                <a href="#" class="btn btn-primary btn-support">Mulai Chat</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Tidak Menemukan Jawaban?</h2>
+            <p>Tim support kami siap membantu Kamu. Hubungi kami melalui berbagai channel yang tersedia.</p>
+
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <div class="contact-method-icon">📧</div>
+                    <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ddaea8adadb2afa99db9bca9bcbea8afb8f3b4b9">[email&#160;protected]</a></span>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-method-icon">💬</div>
+                    <span>Live Chat</span>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-method-icon">📱</div>
+                    <span>+62 812 3456 7890</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <a href="index.html" class="logo" style="color: white; margin-bottom: 1rem;">
+                    <div class="logo-icon">💾</div>
+                    Datacure
+                </a>
+                <p>Cloud storage terjangkau yang dirancang khusus untuk mahasiswa dan profesional muda. Aman, cepat, dan hemat.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Produk</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html#features">Fitur</a></li>
+                    <li><a href="datacure-pricing.html">Harga</a></li>
+                    <li><a href="datacure-security.html">Keamanan</a></li>
+                    <li><a href="#">Diskon Mahasiswa</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Sumber Daya</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Panduan</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="datacure-help.html">Dukungan</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Perusahaan</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Karir</a></li>
+                    <li><a href="#">Kontak</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Datacure. Semua hak dilindungi.</p>
+            <div class="social-links">
+                <a href="#">📘</a>
+                <a href="#">🐦</a>
+                <a href="#">📷</a>
+                <a href="#">💼</a>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Search functionality (basic demonstration)
+        const searchInput = document.querySelector('.search-input');
+        
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            // In production, this would filter articles or trigger API search
+            console.log('Searching for:', query);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Category card click
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'A') {
+                    // In production, this would navigate to category page
+                    console.log('Category clicked:', card);
+                }
+            });
+        });
+
+        // Article item click
+        document.querySelectorAll('.article-item').forEach(item => {
+            item.addEventListener('click', () => {
+                // In production, this would open article
+                console.log('Article clicked:', item);
+            });
+        });
+    </script>
+</body>
+</html>
